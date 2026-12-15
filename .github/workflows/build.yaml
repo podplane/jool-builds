@@ -82,13 +82,13 @@ jobs:
             --output output
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v4.1.2
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Sign the module archive
         run: scripts/sign.sh output/*.tar.gz
 
       - name: Upload build output
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: jool-${{ matrix.kernel_abi }}-${{ matrix.architecture }}
           path: output/*
@@ -101,14 +101,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           path: output
           pattern: jool-*
           merge-multiple: true
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v4.1.2
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Publish immutable releases
         env:
