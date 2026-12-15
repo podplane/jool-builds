@@ -16,10 +16,8 @@ setup: ## Install pinned tools and Git hooks
 	done
 	@command -v sha256sum >/dev/null 2>&1 || command -v shasum >/dev/null 2>&1 || { echo "sha256sum or shasum is required but not installed" >&2; exit 1; }
 	@test -d .git/hooks || { echo ".git/hooks does not exist" >&2; exit 1; }
-	@cp scripts/git-hooks/pre-commit .git/hooks/pre-commit
-	@chmod +x .git/hooks/pre-commit
-	@cp scripts/git-hooks/commit-msg .git/hooks/commit-msg
-	@chmod +x .git/hooks/commit-msg
+	@ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
+	@ln -sf ../../scripts/git-hooks/commit-msg .git/hooks/commit-msg
 	@echo "Pinned tools and Git hooks installed."
 
 lint: ## Run ShellCheck and actionlint
